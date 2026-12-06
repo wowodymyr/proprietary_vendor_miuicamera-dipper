@@ -1,0 +1,31 @@
+From ae3a2fa96176656cbfd60b5cbd5ea72390ec844b Mon Sep 17 00:00:00 2001
+From: wowodymyr <wowodymyr@localhost>
+Date: Sun, 6 Dec 2026 18:57:25 +0200
+Subject: [PATCH] Always use OIS for video
+
+VideoModule.updateVideoStabilization() switches 1080p video from OIS to
+EIS. On dipper the EIS path crops the frame but does not stabilize it,
+so 1080p came out cropped and shaky while 4K (OIS) was fine.
+
+Always take the OIS branch.
+---
+ smali_classes2/com/android/camera/module/VideoModule.smali | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/smali_classes2/com/android/camera/module/VideoModule.smali b/smali_classes2/com/android/camera/module/VideoModule.smali
+index b2ced75..4a1b29d 100644
+--- a/smali_classes2/com/android/camera/module/VideoModule.smali
++++ b/smali_classes2/com/android/camera/module/VideoModule.smali
+@@ -12227,7 +12227,8 @@
+     :cond_0
+     const/4 v0, 0x1
+ 
+-    if-eqz p2, :cond_1
++    # dipper: EIS crops but does not stabilize on this HAL, always use OIS
++    goto :cond_1
+ 
+     .line 5
+     sget-object p2, Lcom/android/camera/module/VideoBase;->TAG:Ljava/lang/String;
+-- 
+2.53.0
+

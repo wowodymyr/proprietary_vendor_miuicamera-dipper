@@ -1,0 +1,59 @@
+//
+// Copyright (C) 2026 The LineageOS Project
+//
+// SPDX-License-Identifier: Apache-2.0
+//
+
+soong_namespace {
+}
+
+// MiuiCamera 4.5 from a HyperOS 1 dipper port. Its JNI libs are stored
+// uncompressed in the APK (extractNativeLibs=false); the uses-library entries
+// are all optional Xiaomi/QTI vendor libs.
+android_app_import {
+    name: "MiuiCamera",
+    apk: "prebuilt/MiuiCamera.apk",
+    presigned: true,
+    preprocessed: true,
+    // Stock APK (compressed dex) with classes2.dex patched to always use OIS
+    // for video: its EIS crops 1080p but does not stabilize on this HAL.
+    // Re-signed with the test key, v2 signature.
+    skip_preprocessed_apk_checks: true,
+    privileged: true,
+    product_specific: true,
+    enforce_uses_libs: false,
+    dex_preopt: {
+        enabled: false,
+    },
+    overrides: [
+        "Aperture",
+        "ApertureLensLauncher",
+        "Camera2",
+    ],
+    required: [
+        "miuicamera-hiddenapi-package-whitelist.xml",
+        "miuicamera-permissions.xml",
+        "privapp-permissions-miuicamera.xml",
+    ],
+}
+
+prebuilt_etc {
+    name: "privapp-permissions-miuicamera.xml",
+    src: "configs/privapp-permissions-miuicamera.xml",
+    sub_dir: "permissions",
+    product_specific: true,
+}
+
+prebuilt_etc {
+    name: "miuicamera-permissions.xml",
+    src: "configs/miuicamera-permissions.xml",
+    sub_dir: "default-permissions",
+    product_specific: true,
+}
+
+prebuilt_etc {
+    name: "miuicamera-hiddenapi-package-whitelist.xml",
+    src: "configs/miuicamera-hiddenapi-package-whitelist.xml",
+    sub_dir: "sysconfig",
+    product_specific: true,
+}
