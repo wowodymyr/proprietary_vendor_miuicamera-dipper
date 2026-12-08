@@ -1,0 +1,79 @@
+From d22564abccc80b286169c2f7e2ce8b47b6d995bb Mon Sep 17 00:00:00 2001
+From: wowodymyr <wowodymyr@localhost>
+Date: Tue, 8 Dec 2026 23:47:31 +0200
+Subject: [PATCH] Use the classic Google Camera launcher icon
+
+White adaptive icon background with the classic Google Camera glyph
+as a vector foreground, for both launcher icon variants.
+---
+ res/drawable/ic_launcher_gcam_fg.xml        | 26 +++++++++++++++++++++
+ res/mipmap-anydpi/ic_launcher_camera.xml    |  6 ++---
+ res/mipmap-anydpi/ic_launcher_camera_cv.xml |  6 ++---
+ 3 files changed, 32 insertions(+), 6 deletions(-)
+ create mode 100644 res/drawable/ic_launcher_gcam_fg.xml
+
+diff --git a/res/drawable/ic_launcher_gcam_fg.xml b/res/drawable/ic_launcher_gcam_fg.xml
+new file mode 100644
+index 0000000..7f8b4c5
+--- /dev/null
++++ b/res/drawable/ic_launcher_gcam_fg.xml
+@@ -0,0 +1,26 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!-- Classic Google Camera glyph, centred in the adaptive icon safe zone -->
++<vector xmlns:android="http://schemas.android.com/apk/res/android"
++    android:width="108dp"
++    android:height="108dp"
++    android:viewportWidth="108"
++    android:viewportHeight="108">
++    <group
++        android:scaleX="0.0047427"
++        android:scaleY="0.0047427"
++        android:translateX="27.9152"
++        android:translateY="30.9980">
++        <path
++            android:fillColor="#FF565656"
++            android:pathData="m1130 9309c-256-67-461-258-554-516l-31-88v-6330l31-88c93-260 299-451 558-517 77-19 109-20 966-20h886l650-671c387-400 664-678 686-690 36-18 73-19 1171-19h1134l41 23c26 14 278 268 683 689l642 668h897c867 0 899 1 976 20 259 66 465 257 558 517l31 88v6330l-31 88c-93 260-299 451-558 517-79 20-96 20-4370 19-4231 0-4292 0-4366-20z" />
++        <path
++            android:fillColor="#FF4285F4"
++            android:pathData="m5305 8064c-16-2-73-9-125-15-699-79-1373-471-1809-1053-627-835-706-1981-201-2890 132-237 262-409 454-602 223-222 417-362 703-505 532-268 1143-346 1743-223 384 79 803 277 1120 530 110 88 328 306 413 414 303 382 490 818 564 1313 22 143 24 556 5 697-86 610-344 1134-766 1556-415 415-927 671-1521 760-95 15-513 27-580 18zm3876-4680c-30-8-77-27-105-42-65-34-174-142-208-208-77-143-77-325 0-468 34-65 143-174 208-208 143-77 325-77 468 0 65 34 174 143 208 208 77 143 77 325 0 468-34 65-143 174-208 208-105 56-249 73-363 42z" />
++        <path
++            android:fillColor="#FFBBBBBB"
++            android:pathData="m5305 8064c-16-2-73-9-125-15-699-79-1373-471-1809-1053-627-835-706-1981-201-2890 132-237 262-409 454-602 223-222 417-362 703-505 532-268 1143-346 1743-223 384 79 803 277 1120 530 110 88 328 306 413 414 303 382 490 818 564 1313 22 143 24 556 5 697-86 610-344 1134-766 1556-415 415-927 671-1521 760-95 15-513 27-580 18zm395-674c384-40 761-195 1060-437 89-72 257-243 321-328 407-533 525-1217 318-1850-101-307-273-580-510-810-168-162-316-266-521-365-682-329-1486-245-2093 219-85 64-256 232-328 321-583 722-595 1743-28 2485 64 85 232 256 321 328 408 329 945 490 1460 437zm3481-4006c-30-8-77-27-105-42-65-34-174-142-208-208-77-143-77-325 0-468 34-65 143-174 208-208 143-77 325-77 468 0 65 34 174 143 208 208 77 143 77 325 0 468-34 65-143 174-208 208-105 56-249 73-363 42z" />
++        <path
++            android:fillColor="#FFFFFFFF"
++            android:pathData="m5317 8059c-225-16-499-74-712-151-243-87-544-256-755-422-97-76-350-329-426-426-162-206-332-508-418-743-187-509-212-1078-71-1614 47-180 93-300 185-489 136-278 300-503 527-725 222-217 417-356 688-489 188-92 308-138 488-185 820-215 1672-43 2337 474 113 87 334 304 425 416 172 211 349 521 439 768 187 509 212 1078 71 1614-47 180-93 300-185 489-257 524-690 957-1214 1214-189 92-309 138-489 185-302 79-586 106-890 84zm383-669c384-40 761-195 1060-437 89-72 257-243 321-328 407-533 525-1217 318-1850-101-307-273-580-510-810-168-162-316-266-521-365-682-329-1486-245-2093 219-85 64-256 232-328 321-583 722-595 1743-28 2485 64 85 232 256 321 328 408 329 945 490 1460 437z" />
++    </group>
++</vector>
+diff --git a/res/mipmap-anydpi/ic_launcher_camera.xml b/res/mipmap-anydpi/ic_launcher_camera.xml
+index dd6e1e6..965697a 100644
+--- a/res/mipmap-anydpi/ic_launcher_camera.xml
++++ b/res/mipmap-anydpi/ic_launcher_camera.xml
+@@ -1,6 +1,6 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <adaptive-icon
+   xmlns:android="http://schemas.android.com/apk/res/android">
+-    <foreground android:drawable="@mipmap/launcher_ic_fg" />
+-    <background android:drawable="@color/launcher_bg" />
+-</adaptive-icon>
+\ No newline at end of file
++    <foreground android:drawable="@drawable/ic_launcher_gcam_fg" />
++    <background android:drawable="@android:color/white" />
++</adaptive-icon>
+diff --git a/res/mipmap-anydpi/ic_launcher_camera_cv.xml b/res/mipmap-anydpi/ic_launcher_camera_cv.xml
+index e3ae124..965697a 100644
+--- a/res/mipmap-anydpi/ic_launcher_camera_cv.xml
++++ b/res/mipmap-anydpi/ic_launcher_camera_cv.xml
+@@ -1,6 +1,6 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <adaptive-icon
+   xmlns:android="http://schemas.android.com/apk/res/android">
+-    <foreground android:drawable="@mipmap/launcher_ic_fg_cv" />
+-    <background android:drawable="@color/launcher_bg_cv" />
+-</adaptive-icon>
+\ No newline at end of file
++    <foreground android:drawable="@drawable/ic_launcher_gcam_fg" />
++    <background android:drawable="@android:color/white" />
++</adaptive-icon>
+-- 
+2.53.0
+

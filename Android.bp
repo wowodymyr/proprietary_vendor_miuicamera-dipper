@@ -16,8 +16,9 @@ android_app_import {
     presigned: true,
     preprocessed: true,
     // Stock APK (compressed dex) with classes2.dex patched to always use OIS
-    // for video: its EIS crops 1080p but does not stabilize on this HAL.
-    // Re-signed with the test key, v2 signature.
+    // for video: its EIS crops 1080p but does not stabilize on this HAL,
+    // and the classic Google Camera launcher icon.
+    // Re-signed with the test key, v2 + v3 signatures.
     skip_preprocessed_apk_checks: true,
     privileged: true,
     product_specific: true,

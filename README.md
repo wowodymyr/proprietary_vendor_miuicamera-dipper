@@ -25,12 +25,18 @@ check patched (`beq` -> `b` at 0x3fd68), see the dipper vendor tree.
 ## APK changes
 
 `prebuilt/MiuiCamera.apk` is the stock APK with `classes2.dex` rebuilt from
-the smali patches in `patches/`, re-signed with the AOSP test key (v2):
+the smali patches in `patches/` and the resources rebuilt with the icon
+patch, re-signed with the AOSP test key (v2 + v3):
 
 - `0001-Always-use-OIS-for-video.patch`: 1080p video used EIS, which crops
   but does not stabilize on this HAL.
+- `0002-Use-the-classic-Google-Camera-launcher-icon.patch`: white adaptive
+  icon with the classic Google Camera glyph (apply on an `apktool d -s`
+  tree, so dex stays untouched).
 
-To redo it: `apktool d` the stock APK, apply the patches to the smali tree,
+To redo the dex part: `apktool d` the stock APK, apply the patches to the smali tree,
 `apktool b`, copy only the changed `classes*.dex` into the stock APK (it
 keeps compressed dex and uncompressed JNI libs), `zipalign -P 16 4` and
-`apksigner sign`.
+`apksigner sign`. For the icon: `apktool d -s` that APK, apply 0002,
+`apktool b` (keeps resources.arsc and the JNI libs stored), `zipalign -P 16 4`,
+`apksigner sign` with the test key.
